@@ -1,11 +1,16 @@
 ﻿using HospitalAPI.Models;
 using HospitalAPI.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HospitalAPI.Controllers
 {
-    [Route("api/[controller]")]
+
     [ApiController]
+    [Authorize]
+    [Route("api/[controller]")]
+   
+
     public class PatientController : ControllerBase
     {
         private readonly IPatientService _services;
@@ -40,6 +45,7 @@ namespace HospitalAPI.Controllers
         }
 
         // GET ALL PATIENTS
+        
         [HttpGet]
         public IActionResult GetAllPatients()
         {

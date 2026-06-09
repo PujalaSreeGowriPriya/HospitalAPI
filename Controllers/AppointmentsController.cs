@@ -15,6 +15,8 @@ namespace HospitalAPI.Controllers
         {
             _appointmentService = appointmentService;
          }
+
+        //Booking an appointment 
         [HttpPost]
         public IActionResult BookAppointment([FromBody] BookAppointment appointment)
         {
@@ -32,7 +34,7 @@ namespace HospitalAPI.Controllers
                 return StatusCode(500, "An error occurred while booking the appointment.");
             }
         }
-
+        //Canceling an appointment
         [HttpPut("Cancel")]
         public IActionResult CancelAppointment(int AppointmentId)
         {
@@ -46,7 +48,7 @@ namespace HospitalAPI.Controllers
                 return StatusCode(500, "An error occurred while canceling the appointment.");
             }
         }
-
+        //Completing an appointment
         [HttpPut("Complete")]
         public IActionResult CompleteAppointment(int AppointmentId) {
             int result = _appointmentService.CompleteAppointment(AppointmentId);
@@ -60,7 +62,7 @@ namespace HospitalAPI.Controllers
             }
 
         }
-
+        //Getting upcoming appointments
         [HttpGet("Upcoming")]
         public IActionResult GetUpcomingAppointments()
         {
@@ -72,6 +74,8 @@ namespace HospitalAPI.Controllers
                 return StatusCode(404, "No upcoming appointments found.");
             }
         }
+
+        //Getting appointments by doctor
         [HttpGet("GetAppointmentsByDoctor")]
         public IActionResult GetAppointmentsByDoctor(int DoctorId)
         {
@@ -84,6 +88,7 @@ namespace HospitalAPI.Controllers
             }
         }
 
+        //Getting all appointments
         [HttpGet]
         public IActionResult GetAllAppointements()
         {

@@ -13,6 +13,8 @@ namespace HospitalAPI.Controllers
         {
             _reportsService = reportsService;
         }
+
+        //Get Appointment Reports
         [HttpGet]
         public IActionResult GetAppointmentReports()
         {
@@ -23,6 +25,7 @@ namespace HospitalAPI.Controllers
                 return StatusCode(500, "An error occurred while fetching the reports");
         }
 
+        //Get Doctors with more than 2 appointments
         [HttpGet("DoctorsWithMoreThan2Appointments")]
         public IActionResult GetDoctorsWithMoreThan2Appointments()
         {
@@ -33,7 +36,7 @@ namespace HospitalAPI.Controllers
                 return StatusCode(500, "An error occurred while fetching the reports");
         }
 
-
+        //Get Revenue by Specialization
         [HttpGet("RevenueBySpecialization")]
         public IActionResult GetRevenueBySpecialization()
         {
@@ -43,7 +46,7 @@ namespace HospitalAPI.Controllers
             else
                 return StatusCode(500, "An error occurred while fetching the reports");
         }
-
+        //Get Duplicate Appointments
         [HttpGet("DuplicateAppointments")]
         public IActionResult GetDuplicateAppointmentsReports()
         {
@@ -54,6 +57,7 @@ namespace HospitalAPI.Controllers
                 return StatusCode(500, "An error occurred while fetching the reports");
         }
 
+        //Get Appointments in the next 7 days
         [HttpGet("7DaysAppointments")]
         public IActionResult Get7DaysAppointmentsReport()
         {
